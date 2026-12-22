@@ -1,0 +1,1 @@
+export { BasicToolbarPlugin } from "./toolbar"

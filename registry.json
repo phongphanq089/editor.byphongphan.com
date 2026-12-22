@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "byphongphan-editor",
+  "homepage": "https://editor.byphongphan.com",
+  "items": [
+    {
+      "name": "editor",
+      "type": "registry:block",
+      "title": "Lexical Rich Text Editor",
+      "description": "Modular rich text editor built with Lexical, Base UI toolbar, Markdown shortcuts, Shiki code highlighting, and custom media/layout nodes.",
+      "dependencies": [
+        "@base-ui/react",
+        "@lexical/code",
+        "@lexical/code-shiki",
+        "@lexical/html",
+        "@lexical/link",
+        "@lexical/list",
+        "@lexical/markdown",
+        "@lexical/react",
+        "@lexical/rich-text",
+        "@lexical/selection",
+        "@lexical/utils",
+        "clsx",
+        "lexical",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "dialog",
+        "dropdown-menu",
+        "input",
+        "label",
+        "popover",
+        "separator",
+        "tabs",
+        "tooltip"
+      ],
+      "files": []
+    }
+  ]
+}
