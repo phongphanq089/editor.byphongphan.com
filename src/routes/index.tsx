@@ -68,13 +68,13 @@ function HomePage() {
         <div className="relative z-10 mx-auto max-w-6xl px-4 pt-24 pb-10 sm:px-6 sm:pt-28 sm:pb-12">
           <div className="max-w-3xl">
             {/* Display Headline with Highlighted Word */}
-            <h1 className="text-4xl leading-[1.12] font-semibold tracking-[-0.04em] text-foreground sm:text-5xl lg:text-6xl">
-              <span className="block sm:whitespace-nowrap">
+            <h1 className="text-[clamp(1.45rem,6.2vw,2.25rem)] leading-[1.15] font-semibold tracking-[-0.04em] text-foreground sm:text-5xl sm:leading-[1.12] lg:text-6xl">
+              <span className="block whitespace-nowrap">
                 Don&apos;t Just Embed an Editor,
               </span>
-              <span className="mt-1.5 block">
+              <span className="mt-1.5 block whitespace-nowrap">
                 Own{" "}
-                <span className="inline-block rounded-xl border border-border/70 bg-muted/75 px-3 py-0.5 font-medium text-foreground italic shadow-2xs">
+                <span className="inline-block rounded-lg border border-border/70 bg-muted/75 px-2 py-0.5 font-medium text-foreground italic shadow-2xs sm:rounded-xl sm:px-3">
                   Composable
                 </span>{" "}
                 Ones.
