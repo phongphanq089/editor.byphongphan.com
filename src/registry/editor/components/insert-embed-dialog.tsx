@@ -10,6 +10,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogPanel,
   DialogTitle,
   Input,
   Label,
@@ -64,8 +65,8 @@ export function InsertEmbedDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex flex-col gap-4 sm:max-w-lg">
-        <DialogHeader className="flex-row items-center gap-3 pr-8">
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader className="flex-row items-center gap-3 pr-12">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/70 bg-muted/40">
             <Icon className={`size-4 ${iconClassName}`} />
           </div>
@@ -79,6 +80,7 @@ export function InsertEmbedDialog({
           </div>
         </DialogHeader>
 
+        <DialogPanel>
         <div className="space-y-2">
           <Label htmlFor="lexical-embed-url" className="text-xs">
             {meta.label} URL
@@ -105,6 +107,7 @@ export function InsertEmbedDialog({
             )}
           </p>
         </div>
+        </DialogPanel>
 
         <DialogFooter>
           <Button

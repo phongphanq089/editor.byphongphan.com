@@ -80,8 +80,8 @@ export function EditorOutputInspectorDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[85svh] flex-col gap-4 sm:max-w-3xl">
-        <DialogHeader className="flex-row items-center justify-between gap-3 pr-8">
+      <DialogContent className="max-h-[85svh] sm:max-w-3xl">
+        <DialogHeader className="flex-row items-center justify-between gap-3 pb-4 pr-12">
           <div className="flex items-center gap-3">
             <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/70 bg-muted/40">
               <FileCode2 className="size-4 text-primary" />
@@ -126,7 +126,7 @@ export function EditorOutputInspectorDialog({
         <Tabs
           value={activeTab}
           onValueChange={(val) => setActiveTab(val as InspectorTab)}
-          className="flex min-h-0 flex-1 flex-col gap-3"
+          className="flex min-h-0 flex-1 flex-col gap-3 px-6 pb-6"
         >
           <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="preview" className="gap-1.5 text-xs">

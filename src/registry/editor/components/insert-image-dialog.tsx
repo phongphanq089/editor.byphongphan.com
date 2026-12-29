@@ -23,6 +23,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogPanel,
   DialogTitle,
   FileUpload,
   Input,
@@ -106,8 +107,8 @@ export function InsertImageDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex flex-col gap-4 sm:max-w-xl">
-        <DialogHeader className="flex-row items-center gap-3 pr-8">
+      <DialogContent className="sm:max-w-xl">
+        <DialogHeader className="flex-row items-center gap-3 pr-12">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/70 bg-muted/40">
             <ImagePlus className="size-4 text-primary" />
           </div>
@@ -121,6 +122,7 @@ export function InsertImageDialog({
           </div>
         </DialogHeader>
 
+        <DialogPanel className="flex flex-col gap-4">
         <Tabs
           value={tab}
           onValueChange={(v) => setTab(v as "upload" | "url")}
@@ -286,6 +288,7 @@ export function InsertImageDialog({
             ))}
           </div>
         </div>
+        </DialogPanel>
 
         <DialogFooter>
           <Button

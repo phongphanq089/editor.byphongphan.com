@@ -8,6 +8,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogPanel,
   DialogTitle,
 } from "../ui"
 import { cn } from "../utils/cn"
@@ -68,8 +69,8 @@ export function InsertLayoutDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex flex-col gap-4 sm:max-w-md">
-        <DialogHeader className="flex-row items-center gap-3 pr-8">
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader className="flex-row items-center gap-3 pr-12">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/70 bg-muted/40">
             <Columns2 className="size-4 text-violet-400" />
           </div>
@@ -83,6 +84,7 @@ export function InsertLayoutDialog({
           </div>
         </DialogHeader>
 
+        <DialogPanel>
         <div className="grid grid-cols-2 gap-2.5">
           {LAYOUT_PRESETS.map((preset) => {
             const isSelected = selectedId === preset.id
@@ -121,6 +123,7 @@ export function InsertLayoutDialog({
             )
           })}
         </div>
+        </DialogPanel>
 
         <DialogFooter>
           <Button
