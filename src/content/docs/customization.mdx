@@ -1,0 +1,100 @@
+import { ApiTable } from "@/components/docs/api-table"
+import { CodeBlock } from "@/components/docs/code-block"
+
+export const meta = {
+  title: "Custom Nodes & Styling",
+  description:
+    "Extend Lexical with custom nodes in BASIC_EDITOR_NODES and tailor visual styling through theme.ts and CSS tokens.",
+  toc: [
+    { id: "built-in-custom-nodes", label: "Built-in custom nodes" },
+    { id: "registering-a-new-node", label: "Registering a new node" },
+    { id: "styling-and-theme-tokens", label: "Styling & theme tokens" },
+  ],
+}
+
+export const CUSTOM_NODES = [
+  {
+    name: "ImageNode",
+    type: "nodes/image-node.tsx",
+    description:
+      "Responsive images with alt text, width, and upload metadata.",
+  },
+  {
+    name: "VideoNode",
+    type: "nodes/video-node.tsx",
+    description: "HTML5 video blocks with URL or media picker source.",
+  },
+  {
+    name: "EmbedNode",
+    type: "nodes/embed-node.tsx",
+    description: "Normalized embeds for YouTube, Figma, and X (Twitter).",
+  },
+  {
+    name: "CollapsibleContainerNode / Title / Content",
+    type: "nodes/collapsible-node.ts",
+    description: "Interactive accordion/toggle sections inside the document.",
+  },
+  {
+    name: "LayoutContainerNode / LayoutItemNode",
+    type: "nodes/layout-node.ts",
+    description:
+      "Multi-column grid layouts that collapse to 1 column on mobile.",
+  },
+  {
+    name: "ShowcaseNode",
+    type: "nodes/showcase-node.tsx",
+    description: "Interactive demo cards defined in core/showcase-demos.ts.",
+  },
+]
+
+export const REGISTER_NODE_CODE = `// src/registry/editor/core/nodes.ts
+import { CalloutNode } from "../nodes/callout-node"
+
+export const BASIC_EDITOR_NODES: ReadonlyArray<Klass<LexicalNode>> = [
+  // ...built-in Lexical nodes
+  ImageNode,
+  VideoNode,
+  EmbedNode,
+  // Register your custom node here:
+  CalloutNode,
+]`
+
+export const THEME_FILES_CODE = `src/registry/editor/
+├── core/
+│   ├── nodes.ts          # BASIC_EDITOR_NODES registry
+│   └── theme.ts          # Lexical className mapping
+└── styles/
+    └── lexical-editor.css # ContentEditable, code gutter, drag handle CSS`
+
+## Built-in custom nodes
+
+In addition to standard Lexical nodes (headings, quotes, lists, Shiki code blocks, links, horizontal rules), `BASIC_EDITOR_NODES` registers these custom nodes:
+
+<ApiTable
+  rows={CUSTOM_NODES}
+  propLabel="Node"
+  typeLabel="Source"
+  defaultExpandedCount={2}
+/>
+
+## Registering a new node
+
+Every custom Lexical node used by plugins or Markdown transformers must be added to `BASIC_EDITOR_NODES` in `src/registry/editor/core/nodes.ts`. If you remove a node you do not need, remove it from both `nodes.ts` and its toolbar insert action.
+
+<CodeBlock
+  filename="src/registry/editor/core/nodes.ts"
+  language="ts"
+  code={REGISTER_NODE_CODE}
+/>
+
+## Styling and theme tokens
+
+Editor appearance is split cleanly between Tailwind utility classes mapped in `core/theme.ts` and structural rules (contentEditable padding, code block line-number gutters, checkbox lists, and draggable block handles) in `styles/lexical-editor.css`.
+
+<CodeBlock
+  filename="Editor styling structure"
+  language="text"
+  code={THEME_FILES_CODE}
+/>
+
+Both files consume semantic CSS variables (`--background`, `--foreground`, `--border`, `--muted`, `--ring`) so light and dark themes stay synchronized automatically.

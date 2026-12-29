@@ -1,0 +1,135 @@
+import { CliTabs } from "@/components/docs/cli-tabs"
+import { CodeBlock } from "@/components/docs/code-block"
+
+export const meta = {
+  title: "Installation",
+  description:
+    "Install the editor block via the shadcn CLI and verify CSS tokens and SSR boundaries.",
+  toc: [
+    { id: "prerequisites", label: "Prerequisites" },
+    { id: "add-via-shadcn-cli", label: "Add via shadcn CLI" },
+    { id: "installed-dependencies", label: "Installed dependencies" },
+    { id: "css-and-theme-tokens", label: "CSS and theme tokens" },
+    { id: "ssr-and-client-boundaries", label: "SSR and client boundaries" },
+  ],
+}
+
+export const NPM_PACKAGES = [
+  "lexical",
+  "@lexical/react",
+  "@lexical/rich-text",
+  "@lexical/code",
+  "@lexical/code-shiki",
+  "@lexical/html",
+  "@lexical/link",
+  "@lexical/list",
+  "@lexical/markdown",
+  "@lexical/selection",
+  "@lexical/utils",
+  "@base-ui/react",
+  "lucide-react",
+  "clsx",
+  "tailwind-merge",
+]
+
+export const REGISTRY_PRIMITIVES = [
+  "badge",
+  "button",
+  "dialog",
+  "dropdown-menu",
+  "input",
+  "label",
+  "popover",
+  "separator",
+  "tabs",
+  "tooltip",
+]
+
+export const TANSTACK_SSR_CODE = `import { ClientOnly } from "@tanstack/react-router"
+import { Editor } from "@/registry/editor"
+
+export function EditorWrapper() {
+  return (
+    <ClientOnly fallback={<div className="h-80 rounded-xl border border-border bg-muted/20" />}>
+      <Editor variant="default" />
+    </ClientOnly>
+  )
+}`
+
+export const NEXT_CLIENT_CODE = `"use client"
+
+import { Editor } from "@/registry/editor"
+
+export function EditorWrapper() {
+  return <Editor variant="default" />
+}`
+
+## Prerequisites
+
+- React 19 (or React 18+) with TypeScript enabled.
+- Tailwind CSS v4 configured with semantic theme tokens (`--background`, `--foreground`, `--border`, `--muted`).
+- A configured `components.json` for the shadcn CLI.
+
+## Add via shadcn CLI
+
+Run the `shadcn` CLI to copy the `editor` block and its required UI primitives into your workspace:
+
+<CliTabs />
+
+## Installed dependencies
+
+The registry manifest in `registry.json` declares the following npm packages and shadcn UI primitives:
+
+<div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+  <div className="rounded-lg border border-border p-4">
+    <p className="mt-0 text-[13px] font-medium text-foreground">
+      npm dependencies
+    </p>
+    <ul className="mt-2.5 flex flex-wrap gap-1.5 list-none pl-0">
+      {NPM_PACKAGES.map((pkg) => (
+        <li
+          key={pkg}
+          className="rounded-sm border border-border bg-muted/40 px-2 py-0.5 font-mono text-xs text-foreground"
+        >
+          {pkg}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div className="rounded-lg border border-border p-4">
+    <p className="mt-0 text-[13px] font-medium text-foreground">
+      shadcn registryDependencies
+    </p>
+    <ul className="mt-2.5 flex flex-wrap gap-1.5 list-none pl-0">
+      {REGISTRY_PRIMITIVES.map((item) => (
+        <li
+          key={item}
+          className="rounded-sm border border-border bg-muted/40 px-2 py-0.5 font-mono text-xs text-foreground"
+        >
+          {item}
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+## CSS and theme tokens
+
+`editor.tsx` imports `./styles/lexical-editor.css` automatically. Ensure your global stylesheet defines the standard shadcn color tokens for both `:root` and `.dark` classes so the toolbar, code gutters, and dialogs adapt to your theme.
+
+## SSR and client boundaries
+
+Lexical relies on browser DOM APIs and `contentEditable`. In SSR frameworks, render `<Editor />` inside a client-only boundary.
+
+<CodeBlock
+  filename="TanStack Start (ClientOnly)"
+  language="tsx"
+  code={TANSTACK_SSR_CODE}
+/>
+
+<CodeBlock
+  filename="Next.js App Router"
+  language="tsx"
+  code={NEXT_CLIENT_CODE}
+/>

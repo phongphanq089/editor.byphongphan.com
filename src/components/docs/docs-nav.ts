@@ -6,6 +6,7 @@ export type DocsNavItem = {
     | "/docs/api"
     | "/docs/adapters"
     | "/docs/customization"
+  slug?: "installation" | "api" | "adapters" | "customization"
   description: string
 }
 
@@ -32,6 +33,7 @@ export const DOCS_NAV_GROUPS: ReadonlyArray<DocsNavGroup> = [
       {
         title: "Installation",
         to: "/docs/installation",
+        slug: "installation",
         description:
           "Install the registry block with shadcn CLI and configure SSR.",
       },
@@ -43,18 +45,21 @@ export const DOCS_NAV_GROUPS: ReadonlyArray<DocsNavGroup> = [
       {
         title: "API Reference",
         to: "/docs/api",
+        slug: "api",
         description:
           "Complete reference for EditorProps, EditorFeatures, and EditorChangeData.",
       },
       {
         title: "Adapters & Media",
         to: "/docs/adapters",
+        slug: "adapters",
         description:
           "Connect image uploads, custom media pickers, and save handlers.",
       },
       {
         title: "Custom Nodes & Styling",
         to: "/docs/customization",
+        slug: "customization",
         description:
           "Extend BASIC_EDITOR_NODES and customize editor theme tokens.",
       },

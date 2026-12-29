@@ -52,7 +52,14 @@ function DocsLayout() {
                   return (
                     <MenuItem
                       key={item.to}
-                      onClick={() => void navigate({ to: item.to })}
+                      onClick={() =>
+                        void (item.slug
+                          ? navigate({
+                              to: "/docs/$slug",
+                              params: { slug: item.slug },
+                            })
+                          : navigate({ to: "/docs" }))
+                      }
                       className={cn(
                         isActive && "bg-accent font-medium text-foreground"
                       )}
@@ -87,7 +94,10 @@ function DocsLayout() {
                     {group.items.map((item) => (
                       <li key={item.to}>
                         <Link
-                          to={item.to}
+                          to={item.slug ? "/docs/$slug" : "/docs"}
+                          params={
+                            item.slug ? { slug: item.slug } : undefined
+                          }
                           activeOptions={{ exact: true }}
                           className="-ml-px block rounded-r-md border-l-2 border-transparent py-1.5 pl-3 text-sm text-foreground/70 outline-none transition-colors hover:text-foreground focus-visible:bg-muted/50 focus-visible:text-foreground"
                           activeProps={{

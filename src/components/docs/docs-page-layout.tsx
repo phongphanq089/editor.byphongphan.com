@@ -79,7 +79,8 @@ export function DocsPageLayout({
             >
               {prev ? (
                 <Link
-                  to={prev.to}
+                  to={prev.slug ? "/docs/$slug" : "/docs"}
+                  params={prev.slug ? { slug: prev.slug } : undefined}
                   className="group flex flex-col items-start rounded-lg border border-border/70 p-3.5 transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/65">
@@ -96,7 +97,8 @@ export function DocsPageLayout({
 
               {next && (
                 <Link
-                  to={next.to}
+                  to={next.slug ? "/docs/$slug" : "/docs"}
+                  params={next.slug ? { slug: next.slug } : undefined}
                   className="group flex flex-col items-end rounded-lg border border-border/70 p-3.5 text-right transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/65">

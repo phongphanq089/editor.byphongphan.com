@@ -3,7 +3,6 @@ import {
   ArrowRight,
   BookOpen,
   Moon,
-  Package,
   Play,
   Sun,
 } from "lucide-react"
@@ -14,7 +13,6 @@ import { cn } from "@/lib/utils"
 
 const navItems = [
   { to: "/docs", label: "Docs", icon: BookOpen },
-  { to: "/registry", label: "Registry", icon: Package },
 ] as const
 
 export function SiteHeader() {
@@ -101,7 +99,8 @@ export function SiteHeader() {
           </button>
 
           <Link
-            to="/registry"
+            to="/docs/$slug"
+            params={{ slug: "installation" }}
             className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-foreground px-3 text-xs font-medium text-background shadow-2xs transition-opacity hover:opacity-85"
           >
             <span>Install</span>

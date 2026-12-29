@@ -43,12 +43,6 @@ export function SiteFooter() {
               >
                 Docs
               </Link>
-              <Link
-                to="/registry"
-                className="transition-colors hover:text-foreground"
-              >
-                Registry
-              </Link>
               <a
                 href="https://lexical.dev"
                 target="_blank"
