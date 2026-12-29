@@ -108,6 +108,14 @@
   body {
     @apply bg-background text-foreground antialiased;
   }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  a:focus-visible {
+    outline: none;
+  }
 }
 
 @keyframes bento-slide-up {

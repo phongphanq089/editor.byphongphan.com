@@ -10,7 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DocsRouteRouteImport } from './routes/docs/route'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
+import { Route as DocsAdaptersRouteImport } from './routes/docs/adapters'
+import { Route as DocsApiRouteImport } from './routes/docs/api'
+import { Route as DocsCustomizationRouteImport } from './routes/docs/customization'
+import { Route as DocsInstallationRouteImport } from './routes/docs/installation'
 import { Route as RegistryIndexRouteImport } from './routes/registry/index'
 
 const IndexRoute = IndexRouteImport.update({
@@ -18,10 +23,35 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DocsIndexRoute = DocsIndexRouteImport.update({
-  id: '/docs/',
-  path: '/docs/',
+const DocsRouteRoute = DocsRouteRouteImport.update({
+  id: '/docs',
+  path: '/docs',
   getParentRoute: () => rootRouteImport,
+} as any)
+const DocsIndexRoute = DocsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsAdaptersRoute = DocsAdaptersRouteImport.update({
+  id: '/adapters',
+  path: '/adapters',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsApiRoute = DocsApiRouteImport.update({
+  id: '/api',
+  path: '/api',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsCustomizationRoute = DocsCustomizationRouteImport.update({
+  id: '/customization',
+  path: '/customization',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsInstallationRoute = DocsInstallationRouteImport.update({
+  id: '/installation',
+  path: '/installation',
+  getParentRoute: () => DocsRouteRoute,
 } as any)
 const RegistryIndexRoute = RegistryIndexRouteImport.update({
   id: '/registry/',
@@ -31,31 +61,69 @@ const RegistryIndexRoute = RegistryIndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/docs': typeof DocsRouteRouteWithChildren
+  '/docs/adapters': typeof DocsAdaptersRoute
+  '/docs/api': typeof DocsApiRoute
+  '/docs/customization': typeof DocsCustomizationRoute
+  '/docs/installation': typeof DocsInstallationRoute
   '/docs/': typeof DocsIndexRoute
   '/registry/': typeof RegistryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/docs/adapters': typeof DocsAdaptersRoute
+  '/docs/api': typeof DocsApiRoute
+  '/docs/customization': typeof DocsCustomizationRoute
+  '/docs/installation': typeof DocsInstallationRoute
   '/docs': typeof DocsIndexRoute
   '/registry': typeof RegistryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/docs': typeof DocsRouteRouteWithChildren
+  '/docs/adapters': typeof DocsAdaptersRoute
+  '/docs/api': typeof DocsApiRoute
+  '/docs/customization': typeof DocsCustomizationRoute
+  '/docs/installation': typeof DocsInstallationRoute
   '/docs/': typeof DocsIndexRoute
   '/registry/': typeof RegistryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/docs/' | '/registry/'
+  fullPaths:
+    | '/'
+    | '/docs'
+    | '/docs/adapters'
+    | '/docs/api'
+    | '/docs/customization'
+    | '/docs/installation'
+    | '/docs/'
+    | '/registry/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/docs' | '/registry'
-  id: '__root__' | '/' | '/docs/' | '/registry/'
+  to:
+    | '/'
+    | '/docs/adapters'
+    | '/docs/api'
+    | '/docs/customization'
+    | '/docs/installation'
+    | '/docs'
+    | '/registry'
+  id:
+    | '__root__'
+    | '/'
+    | '/docs'
+    | '/docs/adapters'
+    | '/docs/api'
+    | '/docs/customization'
+    | '/docs/installation'
+    | '/docs/'
+    | '/registry/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  DocsIndexRoute: typeof DocsIndexRoute
+  DocsRouteRoute: typeof DocsRouteRouteWithChildren
   RegistryIndexRoute: typeof RegistryIndexRoute
 }
 
@@ -68,12 +136,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs/': {
       id: '/docs/'
-      path: '/docs'
+      path: '/'
       fullPath: '/docs/'
       preLoaderRoute: typeof DocsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/docs/adapters': {
+      id: '/docs/adapters'
+      path: '/adapters'
+      fullPath: '/docs/adapters'
+      preLoaderRoute: typeof DocsAdaptersRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/docs/api': {
+      id: '/docs/api'
+      path: '/api'
+      fullPath: '/docs/api'
+      preLoaderRoute: typeof DocsApiRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/docs/customization': {
+      id: '/docs/customization'
+      path: '/customization'
+      fullPath: '/docs/customization'
+      preLoaderRoute: typeof DocsCustomizationRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/docs/installation': {
+      id: '/docs/installation'
+      path: '/installation'
+      fullPath: '/docs/installation'
+      preLoaderRoute: typeof DocsInstallationRouteImport
+      parentRoute: typeof DocsRouteRoute
     }
     '/registry/': {
       id: '/registry/'
@@ -85,9 +188,29 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface DocsRouteRouteChildren {
+  DocsAdaptersRoute: typeof DocsAdaptersRoute
+  DocsApiRoute: typeof DocsApiRoute
+  DocsCustomizationRoute: typeof DocsCustomizationRoute
+  DocsInstallationRoute: typeof DocsInstallationRoute
+  DocsIndexRoute: typeof DocsIndexRoute
+}
+
+const DocsRouteRouteChildren: DocsRouteRouteChildren = {
+  DocsAdaptersRoute: DocsAdaptersRoute,
+  DocsApiRoute: DocsApiRoute,
+  DocsCustomizationRoute: DocsCustomizationRoute,
+  DocsInstallationRoute: DocsInstallationRoute,
+  DocsIndexRoute: DocsIndexRoute,
+}
+
+const DocsRouteRouteWithChildren = DocsRouteRoute._addFileChildren(
+  DocsRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DocsIndexRoute: DocsIndexRoute,
+  DocsRouteRoute: DocsRouteRouteWithChildren,
   RegistryIndexRoute: RegistryIndexRoute,
 }
 export const routeTree = rootRouteImport
