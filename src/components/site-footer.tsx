@@ -1,178 +1,86 @@
 import { Link } from "@tanstack/react-router"
 
+import { EditorLogo } from "@/components/editor-logo"
+import { SpotlightText } from "@/components/spotlight-text"
+import { useTheme } from "@/components/theme-provider"
+
 export function SiteFooter() {
+  const { theme } = useTheme()
+
   return (
-    <footer className="overflow-hidden border-t border-border/60 bg-background pt-14">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-2.5">
-            <svg
-              width="28"
-              height="28"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="shrink-0 text-foreground"
-              aria-hidden="true"
+    <footer className="border-t border-border/60 bg-background pt-10">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex flex-col gap-1.5">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground"
             >
-              <rect width="24" height="24" rx="6" fill="currentColor" />
-              <path
-                d="M7 8.5H17M7 12H14M7 15.5H11.5"
-                stroke="var(--background)"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-              <circle cx="15.75" cy="15.5" r="1.5" fill="var(--background)" />
-            </svg>
-            <span className="text-sm font-semibold tracking-tight">
-              byphongphan
-            </span>
+              <EditorLogo size={32} className="shrink-0 text-foreground" />
+              <span>Editor</span>
+            </Link>
+            <p className="text-xs text-muted-foreground">
+              Modular Lexical rich text editor registry.
+            </p>
           </div>
 
-          <p className="text-sm font-medium tracking-tight text-foreground">
-            Own the editor source.
-          </p>
+          <nav
+            aria-label="Footer"
+            className="grid grid-cols-3 gap-x-4 gap-y-2.5 text-xs text-muted-foreground sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2"
+          >
+            <a
+              href="/#live-editor"
+              className="transition-colors hover:text-foreground"
+            >
+              Playground
+            </a>
+            <Link
+              to="/docs"
+              className="transition-colors hover:text-foreground"
+            >
+              Docs
+            </Link>
+            <Link
+              to="/registry"
+              className="transition-colors hover:text-foreground"
+            >
+              Registry
+            </Link>
+            <a
+              href="https://lexical.dev"
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-foreground"
+            >
+              Lexical
+            </a>
+            <a
+              href="https://base-ui.com"
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-foreground"
+            >
+              Base UI
+            </a>
+            <a
+              href="https://github.com/phongphanq089/editor.byphongphan.com"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="size-3.5"
+                aria-hidden="true"
+              >
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </nav>
         </div>
 
-        <div className="mt-12 grid grid-cols-2 gap-8 sm:grid-cols-4 md:grid-cols-5">
-          <div>
-            <h3 className="text-xs font-semibold text-foreground">Editor</h3>
-            <ul className="mt-3 space-y-2 text-xs text-muted-foreground">
-              <li>
-                <a
-                  href="#live-editor"
-                  className="transition-colors hover:text-foreground"
-                >
-                  Live Playground
-                </a>
-              </li>
-              <li>
-                <Link
-                  to="/docs"
-                  className="transition-colors hover:text-foreground"
-                >
-                  Custom Nodes
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/docs"
-                  className="transition-colors hover:text-foreground"
-                >
-                  Plugins & Toolbar
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/docs"
-                  className="transition-colors hover:text-foreground"
-                >
-                  Serialization
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-xs font-semibold text-foreground">Registry</h3>
-            <ul className="mt-3 space-y-2 text-xs text-muted-foreground">
-              <li>
-                <Link
-                  to="/registry"
-                  className="transition-colors hover:text-foreground"
-                >
-                  Catalog
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/registry"
-                  className="transition-colors hover:text-foreground"
-                >
-                  CLI Install
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/docs"
-                  className="transition-colors hover:text-foreground"
-                >
-                  Adapters
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-xs font-semibold text-foreground">Stack</h3>
-            <ul className="mt-3 space-y-2 text-xs text-muted-foreground">
-              <li>
-                <a
-                  href="https://lexical.dev"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition-colors hover:text-foreground"
-                >
-                  Lexical
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://coss.com/ui/docs"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition-colors hover:text-foreground"
-                >
-                  coss ui (Base UI)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://tanstack.com/start"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition-colors hover:text-foreground"
-                >
-                  TanStack Start
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-xs font-semibold text-foreground">Project</h3>
-            <ul className="mt-3 space-y-2 text-xs text-muted-foreground">
-              <li>
-                <a
-                  href="https://byphongphan.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition-colors hover:text-foreground"
-                >
-                  byphongphan.com
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="col-span-2 flex flex-col items-start justify-end gap-2 sm:col-span-4 md:col-span-1 md:items-end">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
-              <span>Registry ready</span>
-              <span className="size-1.5 rounded-full bg-emerald-500" />
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Oversized subtle watermark */}
-      <div
-        className="pointer-events-none mt-10 select-none overflow-hidden text-center"
-        aria-hidden="true"
-      >
-        <p className="-mb-6 text-[18vw] leading-[0.82] font-semibold tracking-[-0.06em] text-foreground/[0.045] sm:-mb-10">
-          byphongphan
-        </p>
-      </div>
+        <SpotlightText text="lexical editor" theme={theme} className="mt-8" />
     </footer>
   )
 }

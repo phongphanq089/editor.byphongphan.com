@@ -1,0 +1,62 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="fav-clip">
+      <rect x="1" y="1" width="30" height="30" rx="8.5" />
+    </clipPath>
+    <linearGradient id="fav-base" x1="16" y1="1" x2="16" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1c1c1e" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+    <linearGradient id="fav-rim" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(255, 255, 255, 0.24)" />
+      <stop offset="55%" stop-color="rgba(255, 255, 255, 0.06)" />
+      <stop offset="100%" stop-color="rgba(255, 255, 255, 0.18)" />
+    </linearGradient>
+    <radialGradient
+      id="fav-glow"
+      cx="0"
+      cy="0"
+      r="1"
+      gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(26 6) rotate(135) scale(24)"
+    >
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12" />
+      <stop offset="65%" stop-color="#ffffff" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="fav-blade" x1="13" y1="8.8" x2="13" y2="23.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e4e4e7" />
+    </linearGradient>
+    <linearGradient id="fav-ft" x1="21" y1="11.2" x2="21" y2="15.4" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f4f4f5" />
+      <stop offset="100%" stop-color="#a1a1aa" />
+    </linearGradient>
+    <linearGradient id="fav-fb" x1="19" y1="17.6" x2="19" y2="22.8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.22" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#fav-clip)">
+    <rect x="1" y="1" width="30" height="30" rx="8.5" fill="url(#fav-base)" />
+    <rect x="1" y="1" width="30" height="30" rx="8.5" fill="url(#fav-glow)" />
+  </g>
+  <rect x="1" y="1" width="30" height="30" rx="8.5" stroke="url(#fav-rim)" stroke-width="1" />
+
+  <path
+    d="M8.8 23.2 L14.8 8.8 L18.8 8.8 L12.8 23.2 Z"
+    fill="url(#fav-blade)"
+    stroke="url(#fav-blade)"
+    stroke-width="0.6"
+    stroke-linejoin="round"
+  />
+  <path d="M19.8 11.2 L24.6 11.2 L22.9 15.4 L18.1 15.4 Z" fill="url(#fav-ft)" />
+  <path
+    d="M17.1 17.6 L23.5 17.6 L21.4 22.8 L15.0 22.8 Z"
+    fill="url(#fav-fb)"
+    stroke="rgba(255, 255, 255, 0.3)"
+    stroke-width="0.6"
+    stroke-linejoin="round"
+  />
+</svg>

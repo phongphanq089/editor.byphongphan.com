@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -29,6 +29,11 @@
   --success-foreground: var(--color-emerald-700);
   --warning: var(--color-amber-500);
   --warning-foreground: var(--color-amber-700);
+
+  /* Scrollbar Theme Tokens (visible subtle dark gray thumb in light theme) */
+  --scrollbar-thumb: oklch(0 0 0 / 28%);
+  --scrollbar-thumb-hover: oklch(0 0 0 / 48%);
+  --scrollbar-track: transparent;
 }
 
 .dark {
@@ -57,6 +62,10 @@
   --success-foreground: var(--color-emerald-400);
   --warning: var(--color-amber-500);
   --warning-foreground: var(--color-amber-400);
+  /* Scrollbar Theme Tokens */
+  --scrollbar-thumb: oklch(1 0 0 / 18%);
+  --scrollbar-thumb-hover: oklch(1 0 0 / 35%);
+  --scrollbar-track: transparent;
 }
 
 @theme inline {
@@ -98,5 +107,60 @@
 
   body {
     @apply bg-background text-foreground antialiased;
+  }
+}
+
+@keyframes bento-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotate(-0.8deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.animate-bento-slide-up {
+  animation: bento-slide-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bento-slide-up {
+    animation: none;
+  }
+}
+
+*::-webkit-scrollbar-button,
+::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Fallback for standard browsers like Firefox that do not support ::-webkit-scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
 }

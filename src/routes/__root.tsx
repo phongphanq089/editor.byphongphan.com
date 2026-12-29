@@ -22,7 +22,10 @@ export const Route = createRootRoute({
           "Modular Lexical rich text editor UI registry built with TanStack Start and shadcn registry.",
       },
     ],
-    links: [{ rel: "stylesheet", href: appCss }],
+    links: [
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "stylesheet", href: appCss },
+    ],
   }),
   component: RootComponent,
 })
