@@ -8,6 +8,11 @@ import type { ReactNode } from "react"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { THEME_INIT_SCRIPT, ThemeProvider } from "@/components/theme-provider"
+import {
+  createSeoMeta,
+  createSiteLinks,
+  createSoftwareJsonLd,
+} from "@/config"
 import appCss from "@/styles.css?url"
 
 export const Route = createRootRoute({
@@ -15,16 +20,17 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "byphongphan Editor — Registry UI Editor" },
-      {
-        name: "description",
-        content:
-          "Modular Lexical rich text editor UI registry built with TanStack Start and shadcn registry.",
-      },
+      ...createSeoMeta(),
     ],
     links: [
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      ...createSiteLinks(),
       { rel: "stylesheet", href: appCss },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(createSoftwareJsonLd()),
+      },
     ],
   }),
   component: RootComponent,

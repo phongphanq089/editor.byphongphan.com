@@ -5,9 +5,14 @@ import { useRef, useState } from "react"
 import { EditorBentoGrid } from "@/components/editor-bento-grid"
 import LaserFlow from "@/components/laser-flow"
 import { useTheme } from "@/components/theme-provider"
+import { createCanonicalLink, createSeoMeta } from "@/config"
 import { Editor } from "@/registry/editor"
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: createSeoMeta("home"),
+    links: [createCanonicalLink("/")],
+  }),
   component: HomePage,
 })
 
