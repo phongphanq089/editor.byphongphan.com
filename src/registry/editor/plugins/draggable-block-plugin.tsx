@@ -253,7 +253,6 @@ export function DraggableBlockPlugin({
 
   const isOnMenu = useCallback((element: HTMLElement) => {
     return (
-      !!element.closest(".draggable-block-menu") ||
       !!element.closest("[data-draggable-popover]") ||
       !!element.closest("[data-draggable-menu]")
     )
@@ -269,7 +268,7 @@ export function DraggableBlockPlugin({
       const target = e.target as HTMLElement | null
       if (
         target &&
-        !target.closest(".draggable-block-menu") &&
+        !target.closest("[data-draggable-menu]") &&
         !target.closest("[data-draggable-popover]")
       ) {
         setMenuOpen(false)
@@ -411,7 +410,7 @@ export function DraggableBlockPlugin({
           data-draggable-menu
           data-menu-open={menuOpen ? "true" : "false"}
           className={cn(
-            "draggable-block-menu group/drag absolute top-0 left-0 z-20 flex items-center gap-0.5 rounded-md border border-border/50 bg-background/90 p-0.5 shadow-sm backdrop-blur-md transition-opacity duration-150",
+            "group/drag absolute top-0 left-0 z-20 flex items-center gap-0.5 rounded-md border border-border/50 bg-background/90 p-0.5 opacity-0 shadow-sm backdrop-blur-md transition-opacity duration-150 will-change-transform data-[menu-open=true]:opacity-100",
             menuOpen && "opacity-100 ring-1 ring-primary/30"
           )}
         >
@@ -601,7 +600,7 @@ export function DraggableBlockPlugin({
       targetLineComponent={
         <div
           ref={targetLineRef}
-          className="draggable-block-target-line pointer-events-none absolute top-0 left-0 z-20"
+          className="pointer-events-none absolute top-0 left-0 z-20 h-[3px] rounded-full bg-primary opacity-0 will-change-transform"
         />
       }
     />

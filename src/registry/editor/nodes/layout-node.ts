@@ -61,7 +61,7 @@ export class LayoutContainerNode extends ElementNode {
 
   createDOM(_config: EditorConfig): HTMLElement {
     const dom = document.createElement("div")
-    dom.className = "lexical-layout-container my-4 grid gap-3"
+    dom.className = "my-4 grid gap-3 max-sm:grid-cols-1!"
     dom.style.gridTemplateColumns = this.__templateColumns
     return dom
   }
@@ -117,7 +117,7 @@ export class LayoutItemNode extends ElementNode {
   createDOM(_config: EditorConfig): HTMLElement {
     const dom = document.createElement("div")
     dom.className =
-      "lexical-layout-item min-w-0 rounded-lg border border-dashed border-border/70 bg-muted/15 p-3"
+      "min-w-0 rounded-lg border border-dashed border-border/70 bg-muted/15 p-3"
     return dom
   }
 

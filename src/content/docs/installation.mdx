@@ -116,7 +116,7 @@ The registry manifest in `registry.json` declares the following npm packages and
 
 ## CSS and theme tokens
 
-`editor.tsx` imports `./styles/lexical-editor.css` automatically. Ensure your global stylesheet defines the standard shadcn color tokens for both `:root` and `.dark` classes so the toolbar, code gutters, and dialogs adapt to your theme.
+Editor styling is self-contained using Tailwind CSS v4 utilities and `core/theme.ts` with no separate CSS file import required. Ensure your global stylesheet defines the standard shadcn color tokens for both `:root` and `.dark` classes so the toolbar, code gutters, and dialogs adapt to your theme.
 
 ## SSR and client boundaries
 

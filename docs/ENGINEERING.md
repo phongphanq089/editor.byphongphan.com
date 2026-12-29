@@ -25,8 +25,7 @@ Inside `src/registry/editor/`:
 | `context/`    | `editor-adapter-context.tsx` — host-app hooks for image upload and custom media pickers            |
 | `core/`       | `nodes.ts` (`BASIC_EDITOR_NODES`), `theme.ts` (Lexical class map), `showcase-demos.ts`             |
 | `nodes/`      | Custom Lexical nodes: `collapsible-node.ts`, `embed-node.tsx`, `image-node.tsx`, `layout-node.ts`, `showcase-node.tsx`, `video-node.tsx` |
-| `plugins/`    | Lexical plugins (toolbar, drag-and-drop block handle, code highlight, code collapse, block breakout, markdown paste, editor bridge) |
-| `styles/`     | `lexical-editor.css` — contenteditable, checkbox, code gutter/collapse, and draggable handle CSS   |
+| `plugins/`    | Lexical plugins (toolbar, content-editable, drag-and-drop block handle, code highlight, code collapse, block breakout, markdown paste, editor bridge) |
 | `ui/`         | Editor-local primitives (`toolbar.tsx`, `toolbar-tooltip-button.tsx`, `file-upload.tsx`) and barrel re-exports (`index.ts`) |
 | `utils/`      | Pure helpers: `cn.ts`, `embed.ts`, `export.ts`, `serialize.ts`                                     |
 

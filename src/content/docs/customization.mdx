@@ -62,9 +62,9 @@ export const BASIC_EDITOR_NODES: ReadonlyArray<Klass<LexicalNode>> = [
 export const THEME_FILES_CODE = `src/registry/editor/
 ├── core/
 │   ├── nodes.ts          # BASIC_EDITOR_NODES registry
-│   └── theme.ts          # Lexical className mapping
-└── styles/
-    └── lexical-editor.css # ContentEditable, code gutter, drag handle CSS`
+│   └── theme.ts          # Lexical className mapping (Tailwind utilities)
+└── plugins/
+    └── content-editable.tsx # ContentEditable surface & horizontal rule styles`
 
 ## Built-in custom nodes
 
@@ -89,7 +89,7 @@ Every custom Lexical node used by plugins or Markdown transformers must be added
 
 ## Styling and theme tokens
 
-Editor appearance is split cleanly between Tailwind utility classes mapped in `core/theme.ts` and structural rules (contentEditable padding, code block line-number gutters, checkbox lists, and draggable block handles) in `styles/lexical-editor.css`.
+Editor appearance is self-contained via Tailwind utility classes mapped in `core/theme.ts` and component/plugin utilities (such as `plugins/content-editable.tsx`), with no separate stylesheet import required.
 
 <CodeBlock
   filename="Editor styling structure"

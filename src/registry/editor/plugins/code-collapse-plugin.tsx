@@ -42,14 +42,18 @@ export function CodeCollapsePlugin() {
 
         const isTall = domElem.scrollHeight > COLLAPSE_THRESHOLD_PX
         if (!isTall) {
-          domElem.classList.remove("lexical-code-collapsed")
+          delete domElem.dataset.collapsed
           continue
         }
 
         const override = userOverridesRef.current.get(key)
         const isCollapsed = override ?? true
 
-        domElem.classList.toggle("lexical-code-collapsed", isCollapsed)
+        if (isCollapsed) {
+          domElem.dataset.collapsed = "true"
+        } else {
+          delete domElem.dataset.collapsed
+        }
 
         const domRect = domElem.getBoundingClientRect()
         const lineCount = node.getTextContent().split("\n").length
@@ -108,7 +112,11 @@ export function CodeCollapsePlugin() {
     userOverridesRef.current.set(key, nextCollapsed)
     const domElem = editor.getElementByKey(key)
     if (domElem) {
-      domElem.classList.toggle("lexical-code-collapsed", nextCollapsed)
+      if (nextCollapsed) {
+        domElem.dataset.collapsed = "true"
+      } else {
+        delete domElem.dataset.collapsed
+      }
     }
     requestAnimationFrame(syncCodeBlocks)
   }

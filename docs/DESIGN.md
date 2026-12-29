@@ -3,7 +3,7 @@
 Design system and UI rules for **editor.byphongphan.com**. The visual style follows a monochrome, typography-first aesthetic with clean borders and restrained surface contrast, supporting both light and dark modes.
 
 Source of truth for tokens: [src/styles.css](../src/styles.css).
-Editor-specific styles: [src/registry/editor/styles/lexical-editor.css](../src/registry/editor/styles/lexical-editor.css).
+Editor theme mapping: [src/registry/editor/core/theme.ts](../src/registry/editor/core/theme.ts).
 
 ## 1. Priority Order
 
@@ -54,7 +54,7 @@ Arbitrary colors are allowed only for syntax highlighting (Shiki), user-selected
 ## 4. Layout, Surfaces & Styling
 
 - Reuse `cn()` (`@/lib/utils` for site UI, `./utils/cn` inside the distributable editor) and existing variants from `src/components/ui/`.
-- Do not introduce a parallel CSS layer or duplicate design system. Keep editor-only rules (contenteditable, checkbox list, code gutter, draggable block handles) in `src/registry/editor/styles/lexical-editor.css`.
+- Do not introduce a parallel CSS layer or duplicate design system. Keep editor styling in Tailwind CSS v4 utilities and `src/registry/editor/core/theme.ts` (consuming standard shadcn CSS variables).
 - Base radius is `--radius: 0.625rem` with `--radius-sm`, `--radius-md`, `--radius-lg`, and `--radius-xl` derived from it.
 - **Radius restraint:** Prefer crisp radii (`rounded-md` for controls/inputs/buttons, `rounded-lg` or `rounded-xl` for cards/frames, `rounded-sm` for compact tags). Reserve `rounded-full` for circular or pill elements (dots, avatars, switches, badges).
 - **Opaque sticky & floating surfaces:** Sticky headers, editor toolbars, dialogs, popovers, and status bars should use solid opaque surface and border tokens (`bg-card`, `bg-background`, `border-border`) so underlying content never bleeds through.
@@ -74,7 +74,7 @@ Arbitrary colors are allowed only for syntax highlighting (Shiki), user-selected
 ## 6. Responsive, Overlays & Motion
 
 - **Mobile-first safety:** Support narrow mobile screens through wide desktop viewports. Prevent unintended page-level horizontal overflow; intentional horizontal scroll is fine for code blocks, CLI commands, and compact toolbar strips.
-- **Multi-column editor layouts:** Collapse `.lexical-layout-container` to a single column below `640px` (already handled in `lexical-editor.css`).
+- **Multi-column editor layouts:** Collapse layout containers to a single column below `640px` (`max-sm:grid-cols-1!` in `src/registry/editor/nodes/layout-node.ts`).
 - **Labels:** Use `whitespace-nowrap` on short buttons, tabs, and pills; pair `shrink-0 whitespace-nowrap tabular-nums` on counters/metadata with `min-w-0 flex-1 truncate` on primary titles.
 - **Overlays:** Reuse existing `Dialog`, `Popover`, `DropdownMenu` (`menu.tsx`), and `Tooltip` primitives so focus trap, Escape handling, portals, and scroll lock behave consistently.
 - **Motion:** Keep motion purposeful and subtle. Respect `prefers-reduced-motion`. Animate GPU-composited properties (`transform`, `opacity`) — especially for draggable block handles and drop-target lines (`will-change: transform`).

@@ -30,7 +30,6 @@ src/
 │       ├── core/        # Node registry, theme map, showcase demo definitions
 │       ├── nodes/       # Custom Lexical nodes (image, video, embed, layout, collapsible, showcase)
 │       ├── plugins/     # Editor plugins & toolbar control groups
-│       ├── styles/      # Editor-specific CSS (lexical-editor.css)
 │       ├── ui/          # Editor-local UI wrappers & shared primitive re-exports
 │       ├── utils/       # cn, embed parsing, export (HTML/MD), serialization
 │       ├── editor.tsx   # Main Editor component
