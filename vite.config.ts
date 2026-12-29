@@ -57,13 +57,10 @@ export default defineConfig({
       },
       pages: [
         { path: "/" },
+        { path: "/playground" },
         { path: "/docs" },
         ...docsStaticPaths.map((p) => ({ path: p })),
       ],
-      sitemap: {
-        enabled: true,
-        host: "https://editor.byphongphan.com",
-      },
     }),
     {
       enforce: "pre",
