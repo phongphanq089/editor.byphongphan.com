@@ -31,12 +31,12 @@ export function SiteFooter() {
               aria-label="Footer"
               className="grid w-full grid-cols-3 gap-x-4 gap-y-2.5 text-xs text-muted-foreground sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-end sm:gap-x-5 sm:gap-y-2"
             >
-              <a
-                href="/#live-editor"
+              <Link
+                to="/playground"
                 className="transition-colors hover:text-foreground"
               >
                 Playground
-              </a>
+              </Link>
               <Link
                 to="/docs"
                 className="transition-colors hover:text-foreground"

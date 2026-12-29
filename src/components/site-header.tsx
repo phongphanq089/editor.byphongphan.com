@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils"
 
 const navItems = [
   { to: "/docs", label: "Docs", icon: BookOpen },
+  { to: "/playground", label: "Playground", icon: Play },
 ] as const
 
 export function SiteHeader() {
@@ -50,13 +51,6 @@ export function SiteHeader() {
                 <span className="hidden sm:inline">{label}</span>
               </Link>
             ))}
-            <a
-              href="/#live-editor"
-              className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground sm:px-2.5"
-            >
-              <Play className="size-3.5 opacity-80" />
-              <span className="hidden sm:inline">Playground</span>
-            </a>
           </nav>
         </div>
 

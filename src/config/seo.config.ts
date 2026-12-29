@@ -33,7 +33,7 @@ export const defaultSeoConfig = {
   ],
 }
 
-export const pagesSeoConfig: Record<"home" | "docs", SeoConfig> = {
+export const pagesSeoConfig: Record<"home" | "docs" | "playground", SeoConfig> = {
   home: {
     title: siteConfig.title,
     description: siteConfig.description,
@@ -44,6 +44,12 @@ export const pagesSeoConfig: Record<"home" | "docs", SeoConfig> = {
     description:
       "Guides and API reference for installing, configuring, and extending byphongphan Editor.",
     path: "/docs",
+  },
+  playground: {
+    title: "Playground — byphongphan Editor",
+    description:
+      "Interactive showcase and live playground for byphongphan Editor variants, feature toggles, and read-only rendering.",
+    path: "/playground",
   },
 }
 
